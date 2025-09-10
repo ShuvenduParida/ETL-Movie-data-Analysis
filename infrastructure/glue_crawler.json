@@ -1,0 +1,50 @@
+{
+  "Name": "redshift-for-quickgiht",
+  "Role": "aws_crawler_role",
+  "Targets": {
+    "S3Targets": [],
+    "JdbcTargets": [
+      {
+        "ConnectionName": "Jdbc quicksight connection",
+        "Path": "dev/movie/imdb_movies_rating",
+        "Exclusions": [],
+        "EnableAdditionalMetadata": []
+      }
+    ],
+    "MongoDBTargets": [],
+    "DynamoDBTargets": [],
+    "CatalogTargets": [],
+    "DeltaTargets": [],
+    "IcebergTargets": [],
+    "HudiTargets": []
+  },
+  "DatabaseName": "quality_movie_data_analysis",
+  "Classifiers": [],
+  "RecrawlPolicy": {
+    "RecrawlBehavior": "CRAWL_EVERYTHING"
+  },
+  "SchemaChangePolicy": {
+    "UpdateBehavior": "UPDATE_IN_DATABASE",
+    "DeleteBehavior": "DEPRECATE_IN_DATABASE"
+  },
+  "LineageConfiguration": {
+    "CrawlerLineageSettings": "DISABLE"
+  },
+  "State": "READY",
+  "TablePrefix": "For_quickSight_",
+  "CrawlElapsedTime": 0,
+  "CreationTime": "2025-09-10 15:00:59+00:00",
+  "LastUpdated": "2025-09-10 15:01:33+00:00",
+  "LastCrawl": {
+    "Status": "SUCCEEDED",
+    "LogGroup": "/aws-glue/crawlers",
+    "LogStream": "redshift-for-quickgiht",
+    "MessagePrefix": "53916fb8-60c5-4cb5-9f5b-270e0478e244",
+    "StartTime": "2025-09-10 15:01:03+00:00"
+  },
+  "Version": 2,
+  "LakeFormationConfiguration": {
+    "UseLakeFormationCredentials": false,
+    "AccountId": ""
+  }
+}

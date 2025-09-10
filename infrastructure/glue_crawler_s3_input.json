@@ -1,0 +1,52 @@
+{
+  "Name": "input-s3-crawler",
+  "Role": "aws_crawler_role",
+  "Targets": {
+    "S3Targets": [],
+    "JdbcTargets": [],
+    "MongoDBTargets": [],
+    "DynamoDBTargets": [],
+    "CatalogTargets": [
+      {
+        "DatabaseName": "quality_movie_data_analysis",
+        "Tables": [
+          "input_data"
+        ],
+        "ConnectionName": "",
+        "EventQueueArn": "",
+        "DlqEventQueueArn": ""
+      }
+    ],
+    "DeltaTargets": [],
+    "IcebergTargets": [],
+    "HudiTargets": []
+  },
+  "Classifiers": [],
+  "RecrawlPolicy": {
+    "RecrawlBehavior": "CRAWL_EVERYTHING"
+  },
+  "SchemaChangePolicy": {
+    "UpdateBehavior": "UPDATE_IN_DATABASE",
+    "DeleteBehavior": "LOG"
+  },
+  "LineageConfiguration": {
+    "CrawlerLineageSettings": "DISABLE"
+  },
+  "State": "READY",
+  "CrawlElapsedTime": 0,
+  "CreationTime": "2025-09-09 09:29:00+00:00",
+  "LastUpdated": "2025-09-09 09:29:00+00:00",
+  "LastCrawl": {
+    "Status": "SUCCEEDED",
+    "LogGroup": "/aws-glue/crawlers",
+    "LogStream": "input-s3-crawler",
+    "MessagePrefix": "06757b28-427b-4b45-aa80-ae7f0a5dad2b",
+    "StartTime": "2025-09-09 09:29:05+00:00"
+  },
+  "Version": 1,
+  "Configuration": "{\"Version\":1.0,\"Grouping\":{\"TableGroupingPolicy\":\"CombineCompatibleSchemas\"}}",
+  "LakeFormationConfiguration": {
+    "UseLakeFormationCredentials": false,
+    "AccountId": ""
+  }
+}

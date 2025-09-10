@@ -1,0 +1,891 @@
+{
+	"jobConfig": {
+		"name": "etl-movie-data-analysis",
+		"description": "",
+		"role": "arn:aws:iam::533266983075:role/aws_crawler_role",
+		"command": "glueetl",
+		"version": "5.0",
+		"runtime": null,
+		"workerType": "G.1X",
+		"numberOfWorkers": 2,
+		"maxCapacity": 2,
+		"jobRunQueuingEnabled": false,
+		"maxRetries": 0,
+		"timeout": 480,
+		"maxConcurrentRuns": 1,
+		"security": "none",
+		"scriptName": "etl-movie-data-analysis.py",
+		"scriptLocation": "s3://aws-glue-assets-533266983075-ap-south-1/scripts/",
+		"language": "python-3",
+		"spark": true,
+		"sparkConfiguration": "standard",
+		"jobParameters": [],
+		"tags": [],
+		"jobMode": "VISUAL_MODE",
+		"createdOn": "2025-09-09T10:12:50.542Z",
+		"developerMode": false,
+		"connectionsList": [
+			"Jdbc quicksight connection"
+		],
+		"temporaryDirectory": "s3://aws-glue-assets-533266983075-ap-south-1/temporary/",
+		"glueHiveMetastore": true,
+		"etlAutoTuning": true,
+		"metrics": true,
+		"observabilityMetrics": true,
+		"bookmark": "job-bookmark-disable",
+		"sparkPath": "s3://aws-glue-assets-533266983075-ap-south-1/sparkHistoryLogs/",
+		"flexExecution": false,
+		"minFlexWorkers": null,
+		"maintenanceWindow": null,
+		"pythonPath": "",
+		"dependentPath": "",
+		"additionalPythonModules": "",
+		"logging": false
+	},
+	"dag": {
+		"node-1757411612354": {
+			"nodeId": "node-1757411612354",
+			"dataPreview": false,
+			"previewAmount": 0,
+			"inputs": [
+				"node-1757410943544"
+			],
+			"name": "Conditional Router",
+			"generatedNodeName": "ConditionalRouter_node1757411612354",
+			"classification": "Transform",
+			"type": "Route",
+			"groupFiltersList": [
+				{
+					"logicalOperator": "AND",
+					"filters": [],
+					"groupName": "default_group"
+				},
+				{
+					"logicalOperator": "AND",
+					"filters": [
+						{
+							"operation": "REGEX",
+							"negated": false,
+							"values": [
+								{
+									"type": "CONSTANT",
+									"value": [
+										"Failed"
+									]
+								},
+								{
+									"type": "COLUMNEXTRACTED",
+									"value": "DataQualityEvaluationResult"
+								}
+							]
+						}
+					],
+					"groupName": "failed_output"
+				}
+			],
+			"parentsValid": true,
+			"calculatedType": "",
+			"codeGenVersion": 2,
+			"outputSchemas": [
+				[
+					{
+						"key": "poster_link",
+						"fullPath": [
+							"poster_link"
+						],
+						"type": "string"
+					},
+					{
+						"key": "series_title",
+						"fullPath": [
+							"series_title"
+						],
+						"type": "string"
+					},
+					{
+						"key": "released_year",
+						"fullPath": [
+							"released_year"
+						],
+						"type": "string"
+					},
+					{
+						"key": "certificate",
+						"fullPath": [
+							"certificate"
+						],
+						"type": "string"
+					},
+					{
+						"key": "runtime",
+						"fullPath": [
+							"runtime"
+						],
+						"type": "string"
+					},
+					{
+						"key": "genre",
+						"fullPath": [
+							"genre"
+						],
+						"type": "string"
+					},
+					{
+						"key": "imdb_rating",
+						"fullPath": [
+							"imdb_rating"
+						],
+						"type": "double"
+					},
+					{
+						"key": "overview",
+						"fullPath": [
+							"overview"
+						],
+						"type": "string"
+					},
+					{
+						"key": "meta_score",
+						"fullPath": [
+							"meta_score"
+						],
+						"type": "long"
+					},
+					{
+						"key": "director",
+						"fullPath": [
+							"director"
+						],
+						"type": "string"
+					},
+					{
+						"key": "star1",
+						"fullPath": [
+							"star1"
+						],
+						"type": "string"
+					},
+					{
+						"key": "star2",
+						"fullPath": [
+							"star2"
+						],
+						"type": "string"
+					},
+					{
+						"key": "star3",
+						"fullPath": [
+							"star3"
+						],
+						"type": "string"
+					},
+					{
+						"key": "star4",
+						"fullPath": [
+							"star4"
+						],
+						"type": "string"
+					},
+					{
+						"key": "no_of_votes",
+						"fullPath": [
+							"no_of_votes"
+						],
+						"type": "long"
+					},
+					{
+						"key": "gross",
+						"fullPath": [
+							"gross"
+						],
+						"type": "string"
+					},
+					{
+						"key": "DataQualityRulesPass",
+						"fullPath": [
+							"DataQualityRulesPass"
+						],
+						"type": "string array"
+					},
+					{
+						"key": "DataQualityRulesFail",
+						"fullPath": [
+							"DataQualityRulesFail"
+						],
+						"type": "string array"
+					},
+					{
+						"key": "DataQualityRulesSkip",
+						"fullPath": [
+							"DataQualityRulesSkip"
+						],
+						"type": "string array"
+					},
+					{
+						"key": "DataQualityEvaluationResult",
+						"fullPath": [
+							"DataQualityEvaluationResult"
+						],
+						"type": "string"
+					}
+				]
+			]
+		},
+		"node-1757411612660": {
+			"nodeId": "node-1757411612660",
+			"dataPreview": false,
+			"previewAmount": 0,
+			"inputs": [
+				"node-1757411612354"
+			],
+			"name": "failed_output",
+			"generatedNodeName": "failed_output_node1757411612660",
+			"classification": "Transform",
+			"type": "SelectFromCollection",
+			"index": 0,
+			"parentsValid": true,
+			"calculatedType": "",
+			"codeGenVersion": 2,
+			"outputSchemas": [
+				[
+					{
+						"key": "star2",
+						"fullPath": [
+							"star2"
+						],
+						"type": "string"
+					},
+					{
+						"key": "gross",
+						"fullPath": [
+							"gross"
+						],
+						"type": "string"
+					},
+					{
+						"key": "no_of_votes",
+						"fullPath": [
+							"no_of_votes"
+						],
+						"type": "long"
+					},
+					{
+						"key": "DataQualityEvaluationResult",
+						"fullPath": [
+							"DataQualityEvaluationResult"
+						],
+						"type": "string"
+					},
+					{
+						"key": "director",
+						"fullPath": [
+							"director"
+						],
+						"type": "string"
+					},
+					{
+						"key": "DataQualityRulesSkip",
+						"fullPath": [
+							"DataQualityRulesSkip"
+						],
+						"type": "null array"
+					},
+					{
+						"key": "certificate",
+						"fullPath": [
+							"certificate"
+						],
+						"type": "string"
+					},
+					{
+						"key": "runtime",
+						"fullPath": [
+							"runtime"
+						],
+						"type": "string"
+					},
+					{
+						"key": "DataQualityRulesFail",
+						"fullPath": [
+							"DataQualityRulesFail"
+						],
+						"type": "string array"
+					},
+					{
+						"key": "poster_link",
+						"fullPath": [
+							"poster_link"
+						],
+						"type": "string"
+					},
+					{
+						"key": "star1",
+						"fullPath": [
+							"star1"
+						],
+						"type": "string"
+					},
+					{
+						"key": "DataQualityRulesPass",
+						"fullPath": [
+							"DataQualityRulesPass"
+						],
+						"type": "string array"
+					},
+					{
+						"key": "star4",
+						"fullPath": [
+							"star4"
+						],
+						"type": "string"
+					},
+					{
+						"key": "star3",
+						"fullPath": [
+							"star3"
+						],
+						"type": "string"
+					},
+					{
+						"key": "meta_score",
+						"fullPath": [
+							"meta_score"
+						],
+						"type": "long"
+					},
+					{
+						"key": "released_year",
+						"fullPath": [
+							"released_year"
+						],
+						"type": "string"
+					},
+					{
+						"key": "series_title",
+						"fullPath": [
+							"series_title"
+						],
+						"type": "string"
+					},
+					{
+						"key": "imdb_rating",
+						"fullPath": [
+							"imdb_rating"
+						],
+						"type": "double"
+					},
+					{
+						"key": "overview",
+						"fullPath": [
+							"overview"
+						],
+						"type": "string"
+					},
+					{
+						"key": "genre",
+						"fullPath": [
+							"genre"
+						],
+						"type": "string"
+					}
+				]
+			]
+		},
+		"node-1757411740706": {
+			"nodeId": "node-1757411740706",
+			"dataPreview": false,
+			"previewAmount": 0,
+			"inputs": [
+				"node-1757411612660"
+			],
+			"name": "Amazon S3",
+			"generatedNodeName": "AmazonS3_node1757411740706",
+			"classification": "DataSink",
+			"type": "S3",
+			"streamingBatchInterval": 100,
+			"format": "json",
+			"compression": "none",
+			"numberTargetPartitions": "0",
+			"path": "s3://movie-data-analysis-96/bad_records/",
+			"partitionKeys": [],
+			"schemaChangePolicy": {
+				"enableUpdateCatalog": false,
+				"updateBehavior": null,
+				"database": null,
+				"table": null
+			},
+			"updateCatalogOptions": "none",
+			"autoDataQuality": {
+				"isEnabled": true,
+				"evaluationContext": "EvaluateDataQuality_node1757410789562"
+			},
+			"calculatedType": "",
+			"codeGenVersion": 2
+		},
+		"node-1757411612606": {
+			"nodeId": "node-1757411612606",
+			"dataPreview": false,
+			"previewAmount": 0,
+			"inputs": [
+				"node-1757411612354"
+			],
+			"name": "default_group",
+			"generatedNodeName": "default_group_node1757411612606",
+			"classification": "Transform",
+			"type": "SelectFromCollection",
+			"index": 0,
+			"parentsValid": true,
+			"calculatedType": "",
+			"codeGenVersion": 2
+		},
+		"node-1757410947236": {
+			"nodeId": "node-1757410947236",
+			"dataPreview": false,
+			"previewAmount": 0,
+			"inputs": [
+				"node-1757410878077"
+			],
+			"name": "ruleOutcomes",
+			"generatedNodeName": "ruleOutcomes_node1757410947236",
+			"classification": "Transform",
+			"type": "SelectFromCollection",
+			"index": 0,
+			"parentsValid": true,
+			"calculatedType": "",
+			"codeGenVersion": 2
+		},
+		"node-1757411902818": {
+			"nodeId": "node-1757411902818",
+			"dataPreview": false,
+			"previewAmount": 0,
+			"inputs": [
+				"node-1757411612606"
+			],
+			"name": "drop_columns",
+			"generatedNodeName": "drop_columns_node1757411902818",
+			"classification": "Transform",
+			"type": "ApplyMapping",
+			"mapping": [
+				{
+					"toKey": "poster_link",
+					"fromPath": [
+						"poster_link"
+					],
+					"toType": "string",
+					"fromType": "string",
+					"dropped": false
+				},
+				{
+					"toKey": "series_title",
+					"fromPath": [
+						"series_title"
+					],
+					"toType": "string",
+					"fromType": "string",
+					"dropped": false
+				},
+				{
+					"toKey": "released_year",
+					"fromPath": [
+						"released_year"
+					],
+					"toType": "string",
+					"fromType": "string",
+					"dropped": false
+				},
+				{
+					"toKey": "certificate",
+					"fromPath": [
+						"certificate"
+					],
+					"toType": "string",
+					"fromType": "string",
+					"dropped": false
+				},
+				{
+					"toKey": "runtime",
+					"fromPath": [
+						"runtime"
+					],
+					"toType": "string",
+					"fromType": "string",
+					"dropped": false
+				},
+				{
+					"toKey": "genre",
+					"fromPath": [
+						"genre"
+					],
+					"toType": "string",
+					"fromType": "string",
+					"dropped": false
+				},
+				{
+					"toKey": "imdb_rating",
+					"fromPath": [
+						"imdb_rating"
+					],
+					"toType": "decimal",
+					"fromType": "double",
+					"dropped": false
+				},
+				{
+					"toKey": "overview",
+					"fromPath": [
+						"overview"
+					],
+					"toType": "string",
+					"fromType": "string",
+					"dropped": false
+				},
+				{
+					"toKey": "meta_score",
+					"fromPath": [
+						"meta_score"
+					],
+					"toType": "int",
+					"fromType": "long",
+					"dropped": false
+				},
+				{
+					"toKey": "director",
+					"fromPath": [
+						"director"
+					],
+					"toType": "string",
+					"fromType": "string",
+					"dropped": false
+				},
+				{
+					"toKey": "star1",
+					"fromPath": [
+						"star1"
+					],
+					"toType": "string",
+					"fromType": "string",
+					"dropped": false
+				},
+				{
+					"toKey": "star2",
+					"fromPath": [
+						"star2"
+					],
+					"toType": "string",
+					"fromType": "string",
+					"dropped": false
+				},
+				{
+					"toKey": "star3",
+					"fromPath": [
+						"star3"
+					],
+					"toType": "string",
+					"fromType": "string",
+					"dropped": false
+				},
+				{
+					"toKey": "star4",
+					"fromPath": [
+						"star4"
+					],
+					"toType": "string",
+					"fromType": "string",
+					"dropped": false
+				},
+				{
+					"toKey": "no_of_votes",
+					"fromPath": [
+						"no_of_votes"
+					],
+					"toType": "int",
+					"fromType": "long",
+					"dropped": false
+				},
+				{
+					"toKey": "gross",
+					"fromPath": [
+						"gross"
+					],
+					"toType": "string",
+					"fromType": "string",
+					"dropped": false
+				},
+				{
+					"toKey": "DataQualityRulesPass",
+					"fromPath": [
+						"DataQualityRulesPass"
+					],
+					"toType": "array",
+					"fromType": "array",
+					"dropped": true
+				},
+				{
+					"toKey": "DataQualityRulesFail",
+					"fromPath": [
+						"DataQualityRulesFail"
+					],
+					"toType": "array",
+					"fromType": "array",
+					"dropped": true
+				},
+				{
+					"toKey": "DataQualityRulesSkip",
+					"fromPath": [
+						"DataQualityRulesSkip"
+					],
+					"toType": "array",
+					"fromType": "array",
+					"dropped": true
+				},
+				{
+					"toKey": "DataQualityEvaluationResult",
+					"fromPath": [
+						"DataQualityEvaluationResult"
+					],
+					"toType": "string",
+					"fromType": "string",
+					"dropped": true
+				}
+			],
+			"parentsValid": true,
+			"calculatedType": "",
+			"codeGenVersion": 2,
+			"outputSchemas": [
+				[
+					{
+						"key": "poster_link",
+						"fullPath": [
+							"poster_link"
+						],
+						"type": "string"
+					},
+					{
+						"key": "series_title",
+						"fullPath": [
+							"series_title"
+						],
+						"type": "string"
+					},
+					{
+						"key": "released_year",
+						"fullPath": [
+							"released_year"
+						],
+						"type": "string"
+					},
+					{
+						"key": "certificate",
+						"fullPath": [
+							"certificate"
+						],
+						"type": "string"
+					},
+					{
+						"key": "runtime",
+						"fullPath": [
+							"runtime"
+						],
+						"type": "string"
+					},
+					{
+						"key": "genre",
+						"fullPath": [
+							"genre"
+						],
+						"type": "string"
+					},
+					{
+						"key": "imdb_rating",
+						"fullPath": [
+							"imdb_rating"
+						],
+						"type": "decimal"
+					},
+					{
+						"key": "overview",
+						"fullPath": [
+							"overview"
+						],
+						"type": "string"
+					},
+					{
+						"key": "meta_score",
+						"fullPath": [
+							"meta_score"
+						],
+						"type": "int"
+					},
+					{
+						"key": "director",
+						"fullPath": [
+							"director"
+						],
+						"type": "string"
+					},
+					{
+						"key": "star1",
+						"fullPath": [
+							"star1"
+						],
+						"type": "string"
+					},
+					{
+						"key": "star2",
+						"fullPath": [
+							"star2"
+						],
+						"type": "string"
+					},
+					{
+						"key": "star3",
+						"fullPath": [
+							"star3"
+						],
+						"type": "string"
+					},
+					{
+						"key": "star4",
+						"fullPath": [
+							"star4"
+						],
+						"type": "string"
+					},
+					{
+						"key": "no_of_votes",
+						"fullPath": [
+							"no_of_votes"
+						],
+						"type": "int"
+					},
+					{
+						"key": "gross",
+						"fullPath": [
+							"gross"
+						],
+						"type": "string"
+					}
+				]
+			]
+		},
+		"node-1757410943544": {
+			"nodeId": "node-1757410943544",
+			"dataPreview": false,
+			"previewAmount": 0,
+			"inputs": [
+				"node-1757410878077"
+			],
+			"name": "rowLevelOutcomes",
+			"generatedNodeName": "rowLevelOutcomes_node1757410943544",
+			"classification": "Transform",
+			"type": "SelectFromCollection",
+			"index": 0,
+			"parentsValid": true,
+			"calculatedType": "",
+			"codeGenVersion": 2
+		},
+		"node-1757412144439": {
+			"nodeId": "node-1757412144439",
+			"dataPreview": false,
+			"previewAmount": 0,
+			"inputs": [
+				"node-1757411902818"
+			],
+			"name": "output_data_stored",
+			"generatedNodeName": "output_data_stored_node1757412144439",
+			"classification": "DataSink",
+			"type": "Redshift",
+			"streamingBatchInterval": 100,
+			"database": "quality_movie_data_analysis",
+			"format": "json",
+			"partitionKeys": [],
+			"upsertRedshiftOptions": null,
+			"calculatedType": "",
+			"isUpsert": false,
+			"redshiftTmpDir": "s3://temp-intermidiate-data",
+			"tmpDirIAMRole": "arn:aws:iam::533266983075:role/reshift_use_test",
+			"codeGenVersion": 2,
+			"storage": "Redshift",
+			"table": "for_quicksight_dev_movie_imdb_movies_rating"
+		},
+		"node-1757410805877": {
+			"nodeId": "node-1757410805877",
+			"dataPreview": false,
+			"previewAmount": 0,
+			"inputs": [],
+			"name": "s3_data_source",
+			"generatedNodeName": "s3_data_source_node1757410805877",
+			"classification": "DataSource",
+			"type": "Catalog",
+			"isCatalog": true,
+			"database": "quality_movie_data_analysis",
+			"table": "input_data",
+			"partitionPredicate": "",
+			"calculatedType": "",
+			"runtimeParameters": [],
+			"codeGenVersion": 2
+		},
+		"node-1757410878077": {
+			"nodeId": "node-1757410878077",
+			"dataPreview": false,
+			"previewAmount": 0,
+			"inputs": [
+				"node-1757410805877"
+			],
+			"name": "Evaluate Data Quality",
+			"generatedNodeName": "EvaluateDataQuality_node1757410878077",
+			"classification": "Transform",
+			"type": "EvaluateDataQualityMultiFrame",
+			"ruleset": "# Example rules: Completeness \"colA\" between 0.4 and 0.8, ColumnCount > 10\nRules = [\n    IsComplete \"imdb_rating\",\n    ColumnValues \"imdb_rating\" between 8.5 and 10.3\n]",
+			"output": "EvaluationResults",
+			"publishingOptions": {
+				"evaluationContext": null,
+				"cloudWatchMetricsEnabled": true,
+				"resultsS3Prefix": "",
+				"resultsPublishingEnabled": true
+			},
+			"stopJobOnFailureOptions": {
+				"stopJobOnFailureTiming": null
+			},
+			"additionalOptions": {
+				"observations.scope": "ALL",
+				"performanceTuning.caching": "CACHE_NOTHING"
+			},
+			"parentsValid": true,
+			"calculatedType": "",
+			"codeGenVersion": 2
+		},
+		"node-1757411321355": {
+			"nodeId": "node-1757411321355",
+			"dataPreview": false,
+			"previewAmount": 0,
+			"inputs": [
+				"node-1757410947236"
+			],
+			"name": "Amazon S3",
+			"generatedNodeName": "AmazonS3_node1757411321355",
+			"classification": "DataSink",
+			"type": "S3",
+			"streamingBatchInterval": 100,
+			"format": "json",
+			"compression": "none",
+			"numberTargetPartitions": "0",
+			"path": "s3://movie-data-analysis-96/rule_outcome/",
+			"partitionKeys": [],
+			"schemaChangePolicy": {
+				"enableUpdateCatalog": false,
+				"updateBehavior": null,
+				"database": null,
+				"table": null
+			},
+			"updateCatalogOptions": "none",
+			"autoDataQuality": {
+				"isEnabled": true,
+				"evaluationContext": "EvaluateDataQuality_node1757410789562"
+			},
+			"calculatedType": "",
+			"codeGenVersion": 2
+		}
+	},
+	"hasBeenSaved": false,
+	"usageProfileName": null
+}
